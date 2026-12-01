@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detección de Fraudes Inmobiliarios y Certeza Jurídica · Tabasco</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/reporte.css">
+</head>
+<body>
+<header>
+  <h1>Plataforma Web con Inteligencia Artificial para Detección de Fraudes Inmobiliarios y Certeza Jurídica</h1>
+  <p>Sube tu contrato: la plataforma marca las cláusulas abusivas y ubica el terreno en el mapa. Pensada para compradores en Tabasco.</p>
+  <span class="demo">Prototipo académico · contratos de ejemplo sin validez legal</span>
+</header>
+
+<main>
+  <!-- 1. CARGA -->
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1">1. Sube el contrato</h2>
+    <p class="sub">PDF, Word, texto o una foto del documento. El análisis inicia solo.</p>
+    <div class="drop" id="drop" tabindex="0">
+      <p><strong>Arrastra aquí tu archivo</strong><br>o</p>
+      <label class="btn">Elegir archivo<input type="file" id="archivo" accept=".pdf,.docx,.txt,image/*"></label>
+    </div>
+    <details><summary>Pegar texto manualmente</summary>
+      <textarea id="txtManual" placeholder="Pega aquí el texto del contrato…"></textarea>
+      <button type="button" id="btnManual">Analizar texto</button>
+    </details>
+    <div class="chat">
+      <h3>Pregúntale a la IA sobre tu contrato</h3>
+      <div class="busca">
+        <input type="text" id="pregunta" placeholder="Ej. ¿Cuándo me entregan las escrituras?" aria-label="Pregunta sobre el contrato">
+        <button type="button" id="btnPreguntar">Preguntar</button>
+      </div>
+      <div id="chatLista" class="chatLista" aria-live="polite"></div>
+    </div>
+    <div id="descargas" class="mini">Contratos de prueba para subir (.txt): </div>
+    <div class="progreso" id="progreso" hidden aria-live="polite"><p id="progTxt"></p><div class="bar"><div id="progBar"></div></div></div>
+  </section>
+
+  <!-- 2. MAPA -->
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2">2. Ubicación del terreno</h2>
+    <p class="sub" id="mapaInfo">Cuando el contrato indique la ubicación, aparecerá aquí. También puedes hacer clic en el mapa.</p>
+    <div id="map">Cargando mapa…</div>
+    <div class="legend">
+      <span><i style="background:#3A8FC4"></i>Riesgo de inundación</span>
+      <span><i style="background:#B8893C"></i>Ejido sin regularizar</span>
+      <span><i style="background:#2E9E5B"></i>Zona urbana regularizada</span>
+    </div>
+    <div class="estadoUbi" id="estadoUbi" style="--c:#7A8A90">Aún no hay ubicación elegida.</div>
+    <div class="manual">
+      <h3>¿Tu contrato no trae dirección? Ubica tu terreno</h3>
+      <div class="busca">
+        <input type="text" id="dirManual" placeholder="Colonia, calle o referencia (ej. Gaviotas Sur)" aria-label="Dirección o referencia">
+        <button type="button" id="btnDir">Buscar en el mapa</button>
+      </div>
+      <div class="coordsRow">
+        <input type="text" id="latManual" placeholder="Latitud" aria-label="Latitud">
+        <input type="text" id="lngManual" placeholder="Longitud" aria-label="Longitud">
+        <button type="button" id="btnCoord">Usar coordenadas</button>
+      </div>
+      <p class="mini">Luego arrastra el pin en el mapa para ajustar la posición exacta. El color del pin indica el tipo de zona.</p>
+    </div>
+  </section>
+
+  <!-- 3. DOCUMENTO ANALIZADO -->
+  <section class="card full" id="sec-visor" aria-labelledby="t3" hidden>
+    <h2 id="t3">3. Documento analizado</h2>
+    <p class="sub" id="conteo"></p>
+    <div class="vgrid">
+      <div class="visor" id="visor"></div>
+      <div>
+        <h3>Cláusulas señaladas</h3>
+        <ul class="hall" id="listaClausulas"></ul>
+        <h3>Datos o cláusulas que faltan</h3>
+        <ul class="hall" id="listaFaltantes"></ul>
+      </div>
+    </div>
+    <p class="nota">Fundamentos legales orientativos (federales). En Tabasco aplica además el Código Civil local; confirma con un abogado o Notario Público.</p>
+  </section>
+
+  <!-- 4. TERRENO -->
+  <section class="card full" id="sec-terreno" aria-labelledby="t4" hidden>
+    <h2 id="t4">4. Análisis del terreno</h2>
+    <p class="sub" id="terrInfo"></p>
+    <div class="chips" id="chips"></div>
+    <div class="cards" id="cardsTerreno"></div>
+  </section>
+
+  <!-- 5. REPORTE -->
+  <section class="card full" id="sec-reporte" aria-labelledby="t5" hidden>
+    <h2 id="t5">5. Reporte preventivo de IA</h2>
+    <div class="semaforo">
+      <div class="lights" id="lights"><b></b><b></b><b></b></div>
+      <div><div class="nivel" id="nivel"></div><div class="resumen" id="resumen"></div></div>
+    </div>
+    <h3>Qué hacer ahora</h3>
+    <ul class="hall" id="acciones"></ul>
+    <button type="button" class="btn-sec" onclick="window.print()">Imprimir o guardar como PDF</button>
+  </section>
+
+  <div class="aviso full"><strong>Aviso preventivo:</strong> Herramienta informativa y preventiva; no sustituye la fe pública de un Notario Público.</div>
+</main>
+
+<!-- Librerías externas (lectura de PDF, Word y OCR de fotos) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.0/tesseract.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

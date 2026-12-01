@@ -1,0 +1,54 @@
+/* Estilos base y estructura */
+:root{--rio:#0E3B43;--rio2:#1D5B66;--agua:#BFDDE3;--papel:#EDF1F2;--tinta:#18262B;--suave:#5B6B71;--linea:#CBD6DA;
+--alto:#B3261E;--altobg:#FBE9E7;--prec:#A66300;--precbg:#FFF1D6;--seg:#1B7A43;--segbg:#E1F4E8}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:"Public Sans",system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5}
+header{background:var(--rio);color:#fff;padding:22px clamp(16px,4vw,48px)}
+header h1{font-family:Fraunces,Georgia,serif;font-size:clamp(1.2rem,2.4vw,1.75rem);max-width:34ch;line-height:1.2}
+header p{margin-top:6px;color:var(--agua);font-size:.95rem;max-width:70ch}
+.demo{display:inline-block;margin-top:10px;font-size:.8rem;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:99px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px clamp(16px,4vw,48px);max-width:1320px;margin:auto}
+.card{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:20px;min-width:0}
+.full{grid-column:1/-1}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.15rem;margin-bottom:4px}
+h3{font-size:1rem;margin:16px 0 8px}
+.sub{color:var(--suave);font-size:.9rem;margin-bottom:14px}
+.mini{font-size:.82rem;color:var(--suave);margin:10px 0 6px}
+.mini a{color:var(--rio2);margin-right:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;padding:9px 13px;border:1.5px solid var(--rio);background:#fff;color:var(--rio);font-weight:600;display:inline-block}
+button:hover,.btn:hover{background:var(--agua)}
+button:focus-visible,.btn:focus-within,textarea:focus-visible,.drop:focus-visible{outline:3px solid #3A9BAA;outline-offset:2px}
+.btn input{display:none}
+.drop{border:2px dashed var(--rio2);border-radius:10px;padding:26px 16px;text-align:center;color:var(--suave);background:#F6FAFA;transition:background .15s}
+.drop.over{background:var(--agua)}
+.drop p{margin-bottom:10px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--rio2);font-weight:600;font-size:.9rem}
+textarea{font:inherit;width:100%;min-height:130px;padding:10px;margin:8px 0;border:1.5px solid var(--linea);border-radius:8px;font-size:.88rem}
+.progreso{margin-top:14px}.progreso p{font-size:.92rem;color:var(--rio2);margin-bottom:6px}
+.bar{height:6px;background:var(--linea);border-radius:99px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--rio2);transition:width .4s}
+#map{height:340px;border-radius:8px;border:1px solid var(--linea);background:#DCE6E8;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--suave);font-size:.9rem}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--suave);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.aviso{background:var(--rio);color:#fff;border-radius:10px;padding:16px 20px;font-size:.95rem}
+.aviso strong{font-family:Fraunces,Georgia,serif}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+
+/* Preguntas a la IA y ubicador manual */
+.busca{display:grid;grid-template-columns:1fr auto;gap:8px}
+.coordsRow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px}
+input[type=text]{font:inherit;width:100%;padding:10px;border:1.5px solid var(--linea);border-radius:8px;font-size:.9rem}
+input[type=text]:focus-visible{outline:3px solid #3A9BAA;outline-offset:2px}
+.chat{margin-top:18px;padding-top:6px;border-top:1px solid var(--linea)}
+.chatLista{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.qa{border:1px solid var(--linea);border-radius:10px;overflow:hidden}
+.qa .q{background:var(--papel);padding:8px 12px;font-weight:600;font-size:.9rem}
+.qa .a{padding:10px 12px;font-size:.9rem}
+.citas{padding:0 12px 10px}.citas small{color:var(--suave)}
+.citas q{display:block;margin-top:4px;font-size:.8rem;font-style:italic;quotes:none;border-left:3px solid var(--agua);padding-left:8px}
+.estadoUbi{margin-top:12px;padding:12px 14px;border-radius:8px;border-left:8px solid var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.estadoUbi span{color:var(--suave);font-size:.84rem}
+.manual{margin-top:6px}
+@media(max-width:900px){.coordsRow{grid-template-columns:1fr 1fr}.coordsRow button{grid-column:1/-1}}

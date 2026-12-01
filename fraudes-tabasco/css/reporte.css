@@ -1,0 +1,44 @@
+/* Visor del documento, hallazgos, tarjetas del terreno y semáforo */
+.vgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.visor{max-height:560px;overflow:auto;padding:18px;border:1px solid var(--linea);border-radius:8px;font-size:.9rem;background:#FCFCFB;line-height:1.7}
+mark{padding:1px 3px;border-radius:3px;color:var(--tinta)}
+mark.alto{background:#F9B9B2;border-bottom:2px solid var(--alto);color:#5C0F0A}
+mark.prec{background:#FFE0A3;border-bottom:2px solid #E39A12}
+mark.flash{outline:3px solid var(--alto)}
+mark sup{font-weight:700;font-size:.68rem;margin-left:2px;color:var(--alto)}
+ul.hall{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.hall li{display:flex;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid var(--linea);border-left:5px solid;font-size:.9rem}
+ul.hall li[data-idx]{cursor:pointer}
+ul.hall li.alto{border-left-color:var(--alto);background:var(--altobg)}
+ul.hall li.prec{border-left-color:var(--prec);background:var(--precbg)}
+ul.hall li.seg{border-left-color:var(--seg);background:var(--segbg)}
+ul.hall p{margin-top:3px;color:var(--suave);font-size:.84rem}
+ul.hall p.ley{color:var(--tinta);font-size:.8rem;border-top:1px dashed var(--linea);padding-top:4px}
+ul.hall q{display:block;margin-top:4px;font-size:.8rem;font-style:italic;quotes:none;border-left:2px solid var(--linea);padding-left:8px}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--alto);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.prec .num{background:#C27A00}
+.nota{margin-top:14px;font-size:.8rem;color:var(--suave)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--papel);border-radius:99px;padding:5px 12px;font-size:.82rem}
+.chip b{color:var(--rio2)}
+.chip.falta{background:var(--precbg);color:var(--prec)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tcard{border-radius:10px;padding:14px;border:1px solid var(--linea);border-top:5px solid}
+.tcard.alto{border-top-color:var(--alto);background:var(--altobg)}
+.tcard.prec{border-top-color:var(--prec);background:var(--precbg)}
+.tcard.seg{border-top-color:var(--seg);background:var(--segbg)}
+.tcard small{display:block;color:var(--suave);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.tcard strong{display:block;font-size:1.02rem;margin:4px 0}
+.tcard p{font-size:.86rem;color:var(--suave)}
+.semaforo{display:flex;align-items:center;gap:16px;padding:16px;border-radius:10px;background:var(--papel)}
+.lights{display:flex;flex-direction:column;gap:6px;background:#222;padding:8px;border-radius:99px}
+.lights b{width:20px;height:20px;border-radius:50%;background:#444;display:block}
+.lights.alto b:nth-child(1){background:#E5463D;box-shadow:0 0 12px #E5463D}
+.lights.prec b:nth-child(2){background:#F2A81D;box-shadow:0 0 12px #F2A81D}
+.lights.seg b:nth-child(3){background:#2EB866;box-shadow:0 0 12px #2EB866}
+.nivel{font-family:Fraunces,Georgia,serif;font-size:1.7rem;font-weight:700}
+.nivel.alto{color:var(--alto)}.nivel.prec{color:var(--prec)}.nivel.seg{color:var(--seg)}
+.resumen{font-size:.92rem;color:var(--suave)}
+.btn-sec{margin-top:16px}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+@media print{header .demo,button,.btn,.drop,details,.mini,.progreso,#map,.legend,#sec-visor .nota{display:none!important}main{display:block}.card{border:none;page-break-inside:avoid}}
